@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: campus-vault-backend
+    env: node
+    plan: free
+    buildCommand: cd BACKEND && npm install
+    startCommand: cd BACKEND && npm start
+    envVars:
+      - key: MONGODB_URI
+        scope: all
+      - key: JWT_SECRET
+        scope: all
+      - key: NODE_ENV
+        value: production
+
+  - type: static
+    name: campus-vault-frontend
+    buildCommand: cd FRONTEND && npm install && npm run build
+    staticPublishPath: FRONTEND/build
+    envVars:
+      - key: REACT_APP_API_URL
+        value: https://campus-vault-backend.onrender.com
