@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/CampusVault/static/css/main.486c9e5f.css",
+    "main.js": "/CampusVault/static/js/main.36084b0a.js",
+    "index.html": "/CampusVault/index.html",
+    "main.486c9e5f.css.map": "/CampusVault/static/css/main.486c9e5f.css.map",
+    "main.36084b0a.js.map": "/CampusVault/static/js/main.36084b0a.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.486c9e5f.css",
+    "static/js/main.36084b0a.js"
+  ]
+}
