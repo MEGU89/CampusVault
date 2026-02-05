@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+  }
+
+  body {
+    @apply font-sans text-gray-800 bg-gradient-to-br from-slate-50 via-blue-50 to-cyan-50;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #00ACC1 #f0f0f0;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #f0f0f0;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #00ACC1;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-button text-white font-bold rounded-xl transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:scale-105 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-white text-primary-dark border-2 border-primary-dark font-bold rounded-xl transition-all duration-300 hover:bg-primary-dark hover:text-white hover:shadow-xl hover:-translate-y-1;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 backdrop-blur-sm border border-white/50;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border-2 border-gray-300 rounded-xl text-sm transition-all duration-300 focus:outline-none focus:border-primary-cyan focus:ring-4 focus:ring-primary-cyan/20 focus:shadow-lg bg-white/90 placeholder-gray-400 font-medium;
+  }
+
+  .label {
+    @apply block mb-2 text-sm font-bold text-gray-700 tracking-wide;
+  }
+
+  .badge-success {
+    @apply px-4 py-2 rounded-full text-sm font-bold bg-gradient-to-r from-green-400 to-emerald-500 text-white shadow-md;
+  }
+
+  .badge-error {
+    @apply px-4 py-2 rounded-full text-sm font-bold bg-gradient-to-r from-red-400 to-rose-500 text-white shadow-md;
+  }
+
+  .badge-warning {
+    @apply px-4 py-2 rounded-full text-sm font-bold bg-gradient-to-r from-yellow-400 to-orange-500 text-white shadow-md;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out;
+  }
+
+  .animate-slide-in {
+    animation: slide-in 0.6s ease-out;
+  }
+}
+
